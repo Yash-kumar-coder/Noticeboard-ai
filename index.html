@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>NoticeBoard AI - Hyperlocal Community</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0d7ff2",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .ios-blur {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased overflow-x-hidden">
+<!-- Status Bar Spacer (iOS) -->
+<div class="h-12 w-full bg-background-light dark:bg-background-dark sticky top-0 z-50"></div>
+<!-- Header & Search -->
+<header class="sticky top-12 z-40 bg-background-light/80 dark:bg-background-dark/80 ios-blur px-4 pb-4">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center shadow-lg shadow-primary/20">
+<span class="material-icons text-white text-xl">auto_awesome</span>
+</div>
+<h1 class="text-xl font-bold tracking-tight">NoticeBoard <span class="text-primary">AI</span></h1>
+</div>
+<button class="w-10 h-10 rounded-full bg-slate-200/50 dark:bg-slate-800/50 flex items-center justify-center">
+<span class="material-icons text-slate-600 dark:text-slate-400">notifications_none</span>
+</button>
+</div>
+<div class="relative group">
+<span class="material-icons absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full bg-white dark:bg-slate-800/50 border-none rounded-xl py-3.5 pl-12 pr-4 shadow-sm focus:ring-2 focus:ring-primary/20 placeholder:text-slate-400 text-sm" placeholder="Search notices near you..." type="text"/>
+</div>
+</header>
+<!-- Category Filter Rail -->
+<div class="sticky top-[152px] z-30 bg-background-light/80 dark:bg-background-dark/80 ios-blur overflow-x-auto hide-scrollbar py-3 px-4 flex gap-2">
+<button class="whitespace-nowrap px-5 py-2 rounded-full bg-primary text-white text-sm font-semibold shadow-md shadow-primary/20">All</button>
+<button class="whitespace-nowrap px-5 py-2 rounded-full bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-sm font-medium border border-slate-200 dark:border-slate-700">Rooms</button>
+<button class="whitespace-nowrap px-5 py-2 rounded-full bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-sm font-medium border border-slate-200 dark:border-slate-700">Jobs</button>
+<button class="whitespace-nowrap px-5 py-2 rounded-full bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-sm font-medium border border-slate-200 dark:border-slate-700">Study Groups</button>
+<button class="whitespace-nowrap px-5 py-2 rounded-full bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-sm font-medium border border-slate-200 dark:border-slate-700">Items for Sale</button>
+<button class="whitespace-nowrap px-5 py-2 rounded-full bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-sm font-medium border border-slate-200 dark:border-slate-700">Coaching</button>
+<button class="whitespace-nowrap px-5 py-2 rounded-full bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-sm font-medium border border-slate-200 dark:border-slate-700">Events</button>
+</div>
+<!-- Main Feed -->
+<main class="px-4 pb-24 pt-2 flex flex-col gap-4">
+<!-- Post 1 -->
+<div class="bg-white dark:bg-slate-800/80 rounded-xl p-4 shadow-sm border border-slate-100 dark:border-slate-700/50 flex gap-4">
+<div class="flex-1 flex flex-col">
+<div class="flex items-center gap-2 mb-1.5">
+<span class="px-2 py-0.5 bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-wider rounded">Study Group</span>
+<span class="text-slate-400 text-xs">• 12 mins ago</span>
+</div>
+<h3 class="font-bold text-slate-800 dark:text-white mb-1">Advanced Physics Finals Prep</h3>
+<p class="text-slate-500 dark:text-slate-400 text-sm line-clamp-2 mb-3">Looking for 2-3 people to join our study session for the upcoming finals. We focus on electromagnetism...</p>
+<div class="mt-auto flex items-center gap-3 text-slate-400 dark:text-slate-500">
+<div class="flex items-center gap-1">
+<span class="material-icons text-xs">location_on</span>
+<span class="text-xs font-medium">Campus Library</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-icons text-xs text-primary">near_me</span>
+<span class="text-xs font-semibold text-primary">400m away</span>
+</div>
+</div>
+</div>
+<div class="w-20 h-20 rounded-lg overflow-hidden shrink-0">
+<img alt="Students studying" class="w-full h-full object-cover" data-alt="Group of students studying together with books and laptops" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6xXT806b1Ta0VguLZpVUSBCevBSMQigmIIcg8SoJwqcWUl6KpY0ZD9bpM4sqo5Oz8TM7mTKPTC_M1giWis73MYYTN2YvT6TNCVC7LssAp5EWZJowlSv6pRSByUjw5p-KCP_qpWqzPRFhCqVQbWbCXR8tM5nE_kOoZ4PdhCrp3jCdZC89g1gfJXYCa2-HTSzRYDTLXdl89i2NIeBxvGPzEec5k20ESm4TiBBKo52OMzv4AdgJ6-Kygc9a1oSxAkv_-JxyjkQtWV_mB"/>
+</div>
+</div>
+<!-- Post 2 -->
+<div class="bg-white dark:bg-slate-800/80 rounded-xl p-4 shadow-sm border border-slate-100 dark:border-slate-700/50 flex gap-4">
+<div class="flex-1 flex flex-col">
+<div class="flex items-center gap-2 mb-1.5">
+<span class="px-2 py-0.5 bg-green-500/10 text-green-600 text-[10px] font-bold uppercase tracking-wider rounded">Rooms</span>
+<span class="text-slate-400 text-xs">• 1h ago</span>
+</div>
+<h3 class="font-bold text-slate-800 dark:text-white mb-1">Cozy Room in Sector 5</h3>
+<p class="text-slate-500 dark:text-slate-400 text-sm line-clamp-2 mb-3">Spacious room available for rent. Fully furnished with high-speed internet and attached balcony. Students preferred.</p>
+<div class="mt-auto flex items-center gap-3 text-slate-400 dark:text-slate-500">
+<div class="flex items-center gap-1">
+<span class="material-icons text-xs">location_on</span>
+<span class="text-xs font-medium">Greenwood St.</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-icons text-xs text-primary">near_me</span>
+<span class="text-xs font-semibold text-primary">1.2 km away</span>
+</div>
+</div>
+</div>
+<div class="w-20 h-20 rounded-lg overflow-hidden shrink-0">
+<img alt="Bedroom interior" class="w-full h-full object-cover" data-alt="Modern minimalist bedroom with a large window and bed" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlHkOTEcYmT99bEotWzBgxOwOzlvoAxry_iuA_ZMR0wN-ELYVY7hYhhGsgJohF0oM-KMf3q7ykC10laRADGlRTk4HZRTz7K_qdOxE5UQBlifUh6ypTUG-LDoj3W4XLjPssGl9hu7FBPuDFL1zIhE9MGF4QmKyMK3S3rbodvVVGhOWDim-IDBmVpaRVsaNzAcCfSxo_WvogocHb7xMNUhOIDlzk6fT6qdc9VGrdNPr6tSdoxDs7P9aV-tHaJ14u5RDz2wpSKicNFxrx"/>
+</div>
+</div>
+<!-- Post 3 -->
+<div class="bg-white dark:bg-slate-800/80 rounded-xl p-4 shadow-sm border border-slate-100 dark:border-slate-700/50 flex gap-4">
+<div class="flex-1 flex flex-col">
+<div class="flex items-center gap-2 mb-1.5">
+<span class="px-2 py-0.5 bg-amber-500/10 text-amber-600 text-[10px] font-bold uppercase tracking-wider rounded">For Sale</span>
+<span class="text-slate-400 text-xs">• 3h ago</span>
+</div>
+<h3 class="font-bold text-slate-800 dark:text-white mb-1">Mountain Bike (Almost New)</h3>
+<p class="text-slate-500 dark:text-slate-400 text-sm line-clamp-2 mb-3">Selling my 2023 mountain bike. Only used for 3 months. Perfect condition, includes helmet and lock.</p>
+<div class="mt-auto flex items-center gap-3 text-slate-400 dark:text-slate-500">
+<div class="flex items-center gap-1">
+<span class="material-icons text-xs">location_on</span>
+<span class="text-xs font-medium">Central Park North</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-icons text-xs text-primary">near_me</span>
+<span class="text-xs font-semibold text-primary">800m away</span>
+</div>
+</div>
+</div>
+<div class="w-20 h-20 rounded-lg overflow-hidden shrink-0">
+<img alt="Mountain bike" class="w-full h-full object-cover" data-alt="A modern mountain bike leaning against a wall" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvPHvPaCIi-s7tS7M_1OhZ6GfZ8q-P0FSlXL9J8muPE7PRQ7SJQrOAKwLj8sVZCRKJTv6XOyw9NaAis-inXH38Zoz4ws8Sd_OYcliMUaI_CS_jc7YNqgSZb4aQKqLZByG81NFiNIeIIOM4l6etryHWFbHjK3fZxaXPVEpPgzhPB7aGEV4CLDNQIdxL4B0jc1dKMYcm_DecFVLhYIi1fZoSajqYW9_kFlFaFSZ8wJ9cLIm_KAWKpsuXP8LBIl0R9Om_6tFszalqrACb"/>
+</div>
+</div>
+<!-- AI Suggestion Banner -->
+<div class="bg-gradient-to-br from-primary to-blue-600 rounded-xl p-5 text-white shadow-lg shadow-primary/25 relative overflow-hidden">
+<div class="relative z-10">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-icons text-lg">auto_awesome</span>
+<span class="text-xs font-bold uppercase tracking-widest opacity-80">AI Insight</span>
+</div>
+<h4 class="font-bold text-lg leading-tight mb-2">Popular in your area</h4>
+<p class="text-white/80 text-sm mb-4">Users near you are searching for 'Weekend Coaching'. Find the best tutors nearby.</p>
+<button class="bg-white text-primary px-4 py-2 rounded-lg text-xs font-bold">Explore Now</button>
+</div>
+<span class="material-icons absolute -bottom-6 -right-6 text-white/10 text-9xl">tips_and_updates</span>
+</div>
+<!-- Post 4 -->
+<div class="bg-white dark:bg-slate-800/80 rounded-xl p-4 shadow-sm border border-slate-100 dark:border-slate-700/50 flex gap-4">
+<div class="flex-1 flex flex-col">
+<div class="flex items-center gap-2 mb-1.5">
+<span class="px-2 py-0.5 bg-purple-500/10 text-purple-600 text-[10px] font-bold uppercase tracking-wider rounded">Events</span>
+<span class="text-slate-400 text-xs">• 5h ago</span>
+</div>
+<h3 class="font-bold text-slate-800 dark:text-white mb-1">Local Music Fest 2024</h3>
+<p class="text-slate-500 dark:text-slate-400 text-sm line-clamp-2 mb-3">Join us for a night of local bands and food stalls. Entry is free for residents. Starts at 6 PM.</p>
+<div class="mt-auto flex items-center gap-3 text-slate-400 dark:text-slate-500">
+<div class="flex items-center gap-1">
+<span class="material-icons text-xs">location_on</span>
+<span class="text-xs font-medium">Community Hall</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-icons text-xs text-primary">near_me</span>
+<span class="text-xs font-semibold text-primary">2.5 km away</span>
+</div>
+</div>
+</div>
+<div class="w-20 h-20 rounded-lg overflow-hidden shrink-0">
+<img alt="Concert scene" class="w-full h-full object-cover" data-alt="People cheering at a live outdoor concert event" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWLdaNAMH457oq-nJX_w4BCohIPFWyiiQ3Q3RpEnnrJOS1qGXVnwWEBCll1ZupefLOShqT9MTWD2f3k5Bp7RbNi6F0WrfG_0X1Ch40S9WYTKYRcExx3u9CNMkheKRE8g4aVScbNmR-03WcOEy4xFDz8tUNu1rLCYcUTpfi4GojlFKtg1osjYIsjv9dJagr0ye6RxWvsAQZXttRoTLrWUlMlbBX9P-X00DJOyPD-umRjkAmHAMlKhm_RZeZoLLuqMBKL4Zz_X_oXmdw"/>
+</div>
+</div>
+</main>
+<!-- Floating Action Button -->
+<button class="fixed bottom-24 right-6 w-14 h-14 bg-primary text-white rounded-full shadow-xl shadow-primary/40 flex items-center justify-center z-50 transform active:scale-90 transition-transform">
+<span class="material-icons text-3xl" ><a href="add.html">add</a></span>
+</button>
+<!-- Bottom Navigation Bar (iOS Style) -->
+<nav class="fixed bottom-0 left-0 right-0 bg-white/80 dark:bg-slate-900/80 ios-blur border-t border-slate-200 dark:border-slate-800 px-6 pt-3 pb-8 z-50">
+<div class="flex justify-between items-center max-w-md mx-auto">
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-icons">home</span>
+<span class="text-[10px] font-bold">Home</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500 hover:text-primary transition-colors">
+<span class="material-icons"><a href="map.html">map</a></span>
+<span class="text-[10px] font-medium"><a href="map.html">Map</a>
+</span>
+</button>
+<div class="w-10"></div> <!-- Spacer for FAB alignment if needed, or just layout balance -->
+<button class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500 hover:text-primary transition-colors">
+<span class="material-icons">chat_bubble_outline</span>
+<span class="text-[10px] font-medium">Chats</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500 hover:text-primary transition-colors">
+<span class="material-icons"><a href="profile.html">person_outline</a></span>
+<span class="text-[10px] font-medium">Profile</span>
+</button>
+</div>
+</nav>
+<!-- Map Preview Placeholder (for context) -->
+<div class="hidden" data-location="San Francisco" style=""></div>
+</body></html>

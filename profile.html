@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NoticeBoard AI - User Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0d7ff2",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen font-display">
+<!-- Mobile Screen Container -->
+<div class="max-w-md mx-auto min-h-screen bg-white dark:bg-slate-900 shadow-2xl flex flex-col relative">
+<!-- Status Bar Space (iOS) -->
+<div class="h-12 bg-white dark:bg-slate-900"></div>
+<!-- Top Header Navigation -->
+<header class="px-6 py-4 flex items-center justify-between">
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+<span class="material-icons-round text-xl"><a href="index.html">arrow_back_ios</a></span>
+</button>
+<h1 class="text-lg font-bold">Profile</h1>
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+<span class="material-icons-round text-xl">settings</span>
+</button>
+</header>
+<!-- Profile Hero Section -->
+<section class="px-6 py-6 flex flex-col items-center">
+<div class="relative">
+<div class="w-28 h-28 rounded-full border-4 border-primary/10 p-1">
+<img alt="User Profile" class="w-full h-full object-cover rounded-full" data-alt="Close up portrait of a young male student" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDO9FgaIweSuM8d242eCPWtrI7oK2fqtaAArh-B5OUBkVGwNpgRav-SS8r3turp8OKzPa3H4OEClx2jTShD93KllPY4wmYLc-6SUWWTkMckuab1krxZdZYscmN0TMoWOp5Kk2ej9uW52aAmEfNp7BTN4VRjhb-U7xvaPCPemIndhWOPucj453Hbntc4VhgL1JINcbu9YJZ_4_87pqvbq4kJGtAqMAMlSjwG3LIZOYXDraJozdr2SJn-OYStOdl2eMIlbqC8yS86ux9n"/>
+</div>
+<div class="absolute bottom-1 right-1 bg-primary text-white p-1.5 rounded-full border-2 border-white dark:border-slate-900 flex items-center justify-center">
+<span class="material-icons-round text-[14px]">verified</span>
+</div>
+</div>
+<div class="mt-4 text-center">
+<div class="flex items-center justify-center gap-1">
+<h2 class="text-2xl font-bold tracking-tight">Alex Rivera</h2>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium mt-1">Computer Science @ Stanford</p>
+</div>
+<div class="grid grid-cols-3 gap-8 mt-8 w-full border-y border-slate-100 dark:border-slate-800 py-4">
+<div class="text-center">
+<p class="text-xl font-bold text-primary">12</p>
+<p class="text-xs text-slate-400 font-medium uppercase tracking-wider">Posts</p>
+</div>
+<div class="text-center border-x border-slate-100 dark:border-slate-800">
+<p class="text-xl font-bold text-primary">84</p>
+<p class="text-xs text-slate-400 font-medium uppercase tracking-wider">Karma</p>
+</div>
+<div class="text-center">
+<p class="text-xl font-bold text-primary">2.4k</p>
+<p class="text-xs text-slate-400 font-medium uppercase tracking-wider">Reach</p>
+</div>
+</div>
+</section>
+<!-- Tabbed Content Section -->
+<section class="flex-1 bg-background-light dark:bg-slate-950/50 rounded-t-3xl mt-2 px-6 pt-6">
+<!-- Segmented Control Tabs -->
+<div class="bg-slate-200/50 dark:bg-slate-800 p-1 rounded-xl flex items-center mb-8">
+<button class="flex-1 py-2.5 bg-white dark:bg-slate-700 shadow-sm rounded-lg text-sm font-bold text-primary transition-all">
+                    My Posts
+                </button>
+<button class="flex-1 py-2.5 text-sm font-semibold text-slate-500 dark:text-slate-400 transition-all">
+                    Saved Posts
+                </button>
+</div>
+<!-- Posts List -->
+<div class="space-y-4 pb-24">
+<!-- Active Post Card 1 -->
+<div class="bg-white dark:bg-slate-800 rounded-xl p-4 shadow-sm border border-slate-100 dark:border-slate-700/50">
+<div class="flex gap-4">
+<div class="w-20 h-20 rounded-lg overflow-hidden flex-shrink-0">
+<img alt="Post Thumbnail" class="w-full h-full object-cover" data-alt="Stacks of textbooks on a wooden library table" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzQ1o54NU2rXOhOzjxUMIWJQHYQTHfi2qx6RCc3650qC0blzZFiNQesz_gVeIhd9ypNXABC_C7NAbVvO9kFRx6YoVFjZsKU0Uod4N_eGZW-qn_kR-dydwCqpvZGArNk9fGABkfI87C1kFi9S2RKx6j72D2jN0p4NWIes59rgWpWkNXpyPjG55vl645zyfseBr3pH3Y5DR5g5SifWt68LXKyFNimQaX9dZrHMmulloc550GaOC9LF_lS-EAgN7NO6-a7nJkIrk-vZHa"/>
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-1">
+<span class="text-[10px] font-bold uppercase tracking-widest text-primary bg-primary/10 px-2 py-0.5 rounded-full">Active</span>
+<span class="text-[11px] text-slate-400">2h ago</span>
+</div>
+<h3 class="font-semibold text-sm leading-tight line-clamp-2">Study Group: CS229 Machine Learning Finals Preparation</h3>
+</div>
+<div class="flex items-center justify-end gap-2 mt-2">
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-50 dark:bg-slate-700 text-slate-500 dark:text-slate-300">
+<span class="material-icons-round text-sm">edit</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-red-50 dark:bg-red-900/20 text-red-500">
+<span class="material-icons-round text-sm">delete_outline</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Active Post Card 2 -->
+<div class="bg-white dark:bg-slate-800 rounded-xl p-4 shadow-sm border border-slate-100 dark:border-slate-700/50">
+<div class="flex gap-4">
+<div class="w-20 h-20 rounded-lg overflow-hidden flex-shrink-0">
+<img alt="Post Thumbnail" class="w-full h-full object-cover" data-alt="Ergonomic office chair in a bright modern room" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAN8jkW5YSjgVwPEcsQHVp_K_36XZO-dJiux5MGTeVMiwj_2NuQedx0nlerkOCeSPyw2AfWzeZUGva-yhEoL26tT2NIk0KpHyfgE6mvLxzaVm3mDE3dOFEmKI9H6UogutxJYKoZdLREp-wDHAx1oqUfLnVHjvnb93kFxXSnre-rpYIcP8XdfowCZf-ZYLNdTYCyzwWwTlSJBQKeHpDw22oVhowpZOOB9eaF9_4DmN9tcYkWl2W0s6_7mJzKEES-tkKcdIDmuxFiv2EC"/>
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-1">
+<span class="text-[10px] font-bold uppercase tracking-widest text-primary bg-primary/10 px-2 py-0.5 rounded-full">Active</span>
+<span class="text-[11px] text-slate-400">Yesterday</span>
+</div>
+<h3 class="font-semibold text-sm leading-tight line-clamp-2">Selling: Ergonomic Desk Chair (Like New)</h3>
+</div>
+<div class="flex items-center justify-end gap-2 mt-2">
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-50 dark:bg-slate-700 text-slate-500 dark:text-slate-300">
+<span class="material-icons-round text-sm">edit</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-red-50 dark:bg-red-900/20 text-red-500">
+<span class="material-icons-round text-sm">delete_outline</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Active Post Card 3 (Text Only Style) -->
+<div class="bg-white dark:bg-slate-800 rounded-xl p-4 shadow-sm border border-slate-100 dark:border-slate-700/50">
+<div class="flex flex-col h-full">
+<div class="flex items-center justify-between mb-2">
+<span class="text-[10px] font-bold uppercase tracking-widest text-slate-400 bg-slate-100 dark:bg-slate-700 px-2 py-0.5 rounded-full">Draft</span>
+<span class="text-[11px] text-slate-400">3 days ago</span>
+</div>
+<h3 class="font-semibold text-sm leading-tight mb-4">Anyone heading to the Farmer's Market this weekend? Looking to carpool.</h3>
+<div class="flex items-center justify-end gap-2 mt-auto">
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-50 dark:bg-slate-700 text-slate-500 dark:text-slate-300">
+<span class="material-icons-round text-sm">edit</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-red-50 dark:bg-red-900/20 text-red-500">
+<span class="material-icons-round text-sm">delete_outline</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Floating Action Button -->
+<div class="fixed bottom-10 left-1/2 -translate-x-1/2 z-20">
+<button class="bg-primary hover:bg-primary/90 text-white px-6 py-3.5 rounded-full shadow-lg shadow-primary/30 flex items-center gap-2 transform active:scale-95 transition-transform">
+<span class="material-icons-round"><a href="add.html">add</a></span>
+<span class="font-bold text-sm tracking-wide"><a href="add.html">Create Post</a></span>
+</button>
+</div>
+<!-- Bottom Navigation Bar (iOS) -->
+<nav class="sticky bottom-0 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-t border-slate-100 dark:border-slate-800 px-8 py-3 pb-8 flex justify-between items-center z-10">
+<button class="text-slate-400">
+<span class="material-icons-round text-2xl"><a href="index.html">home</a></span>
+</button>
+<button class="text-slate-400">
+<span class="material-icons-round text-2xl">explore</span>
+</button>
+<button class="text-slate-400">
+<span class="material-icons-round text-2xl">notifications</span>
+</button>
+<button class="text-primary">
+<span class="material-icons-round text-2xl">person</span>
+<div class="w-1.5 h-1.5 bg-primary rounded-full mx-auto mt-0.5"></div>
+</button>
+</nav>
+<!-- iOS Home Indicator -->
+<div class="absolute bottom-1.5 left-1/2 -translate-x-1/2 w-32 h-1 bg-slate-200 dark:bg-slate-800 rounded-full"></div>
+</div>
+</body></html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Create New Notice | NoticeBoard AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0d7ff2",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .ios-toggle:checked + .ios-toggle-label {
+            background-color: #0d7ff2;
+        }
+        .ios-toggle:checked + .ios-toggle-label::after {
+            transform: translateX(1.25rem);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="max-w-[430px] mx-auto min-h-screen bg-white dark:bg-slate-900 shadow-2xl flex flex-col relative overflow-hidden">
+<!-- iOS Status Bar Placeholder -->
+<div class="h-12 w-full flex justify-between items-center px-8 pt-4">
+<span class="text-sm font-semibold">9:41</span>
+<div class="flex gap-1.5 items-center">
+<span class="material-icons-round text-[16px]">signal_cellular_alt</span>
+<span class="material-icons-round text-[16px]">wifi</span>
+<span class="material-icons-round text-[20px]">battery_full</span>
+</div>
+</div>
+<!-- Navigation Header -->
+<header class="flex items-center justify-between px-6 py-4">
+<button class="p-2 -ml-2 text-slate-500 hover:text-primary transition-colors">
+<span class="material-icons-round">  <a href="index.html">arrow_back_ios</a></span>
+</button>
+<h1 class="text-lg font-bold">Create New Notice</h1>
+<div class="w-10"></div> <!-- Spacer for balance -->
+</header>
+<!-- Main Form Area -->
+<main class="flex-1 overflow-y-auto px-6 pb-32">
+<div class="space-y-6">
+<!-- Image Upload Area -->
+<div class="mt-2">
+<label class="block text-sm font-semibold text-slate-500 mb-3 uppercase tracking-wider">Notice Media</label>
+<div class="relative group cursor-pointer">
+<div class="w-full aspect-video rounded-xl border-2 border-dashed border-primary/30 bg-primary/5 flex flex-col items-center justify-center gap-2 hover:border-primary/60 transition-all">
+<div class="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-icons-round text-3xl">add_a_photo</span>
+</div>
+<div class="text-center">
+<p class="text-sm font-semibold text-slate-700 dark:text-slate-200">Upload photo or flyer</p>
+<p class="text-xs text-slate-400 mt-1">Supports JPG, PNG up to 10MB</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Form Fields -->
+<div class="space-y-4">
+<!-- Title Input -->
+<div>
+<label class="block text-sm font-semibold text-slate-500 mb-1.5 ml-1" for="title">Notice Title</label>
+<input class="w-full px-4 py-3.5 bg-slate-50 dark:bg-slate-800 border-none rounded-lg focus:ring-2 focus:ring-primary/50 transition-all text-slate-900 dark:text-white placeholder:text-slate-400" id="title" placeholder="e.g. Lost Golden Retriever near Campus" type="text"/>
+</div>
+<!-- Category Dropdown -->
+<div>
+<label class="block text-sm font-semibold text-slate-500 mb-1.5 ml-1" for="category">Category</label>
+<div class="relative">
+<select class="w-full px-4 py-3.5 bg-slate-50 dark:bg-slate-800 border-none rounded-lg focus:ring-2 focus:ring-primary/50 appearance-none text-slate-900 dark:text-white" id="category">
+<option disabled="" selected="" value="">Choose a category</option>
+<option value="lost-found">Lost &amp; Found</option>
+<option value="events">Events &amp; Meetups</option>
+<option value="marketplace">Marketplace</option>
+<option value="academic">Academic Help</option>
+<option value="emergency">Emergency Alerts</option>
+</select>
+<span class="material-icons-round absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400">expand_more</span>
+</div>
+</div>
+<!-- Description Textarea -->
+<div>
+<div class="flex justify-between items-end mb-1.5 ml-1">
+<label class="block text-sm font-semibold text-slate-500" for="description">Full Description</label>
+<button class="flex items-center gap-1 text-[11px] font-bold text-primary uppercase tracking-tighter">
+<span class="material-icons-round text-sm">auto_awesome</span>
+                                AI Enhance
+                            </button>
+</div>
+<textarea class="w-full px-4 py-3.5 bg-slate-50 dark:bg-slate-800 border-none rounded-lg focus:ring-2 focus:ring-primary/50 transition-all text-slate-900 dark:text-white placeholder:text-slate-400 resize-none" id="description" placeholder="Provide details like date, time, price, or specific instructions..." rows="4"></textarea>
+</div>
+</div>
+<!-- Toggles Section -->
+<div class="space-y-3 pt-2">
+<!-- Location Toggle -->
+<div class="flex items-center justify-between p-4 bg-slate-50 dark:bg-slate-800 rounded-lg">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-emerald-500/10 text-emerald-600 flex items-center justify-center">
+<span class="material-icons-round">my_location</span>
+</div>
+<div>
+<p class="text-sm font-bold">Auto-detect location</p>
+<p class="text-[11px] text-slate-400">Pin notice to your current area</p>
+</div>
+</div>
+<div class="relative inline-block w-11 h-6 transition duration-200 ease-in-out align-middle select-none">
+<input checked="" class="ios-toggle hidden" id="toggle-location" name="toggle-location" type="checkbox"/>
+<label class="ios-toggle-label block overflow-hidden h-6 rounded-full bg-slate-300 cursor-pointer transition-colors duration-200 ease-in-out relative after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all after:duration-200" for="toggle-location"></label>
+</div>
+</div>
+<!-- WhatsApp Toggle -->
+<div class="flex items-center justify-between p-4 bg-slate-50 dark:bg-slate-800 rounded-lg">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-green-500/10 text-green-600 flex items-center justify-center">
+<span class="material-icons-round">chat</span>
+</div>
+<div>
+<p class="text-sm font-bold">Contact via WhatsApp</p>
+<p class="text-[11px] text-slate-400">Allow users to message you directly</p>
+</div>
+</div>
+<div class="relative inline-block w-11 h-6 transition duration-200 ease-in-out align-middle select-none">
+<input class="ios-toggle hidden" id="toggle-whatsapp" name="toggle-whatsapp" type="checkbox"/>
+<label class="ios-toggle-label block overflow-hidden h-6 rounded-full bg-slate-300 cursor-pointer transition-colors duration-200 ease-in-out relative after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all after:duration-200" for="toggle-whatsapp"></label>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Fixed Bottom Action Button -->
+<div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-white via-white dark:from-slate-900 dark:via-slate-900 to-transparent pt-10">
+<button class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-4 rounded-xl shadow-[0_8px_25px_-5px_rgba(13,127,242,0.5)] transition-all active:scale-[0.98] flex items-center justify-center gap-2">
+<span class="material-icons-round">send</span>
+                Post Notice
+            </button>
+<!-- iOS Home Indicator -->
+<div class="w-32 h-1.5 bg-slate-200 dark:bg-slate-700 mx-auto mt-6 rounded-full"></div>
+</div>
+<!-- Decorative Map Background Preview (Faded) -->
+<div class="absolute inset-0 -z-10 opacity-[0.03] dark:opacity-[0.05] pointer-events-none">
+<img class="w-full h-full object-cover" data-alt="Minimalist abstract map background for location based app" data-location="New York" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwI-q3OIh7y5NyuVbqYBoxBNJdnPoPCsn5mb15JwZjRQuk7pI83O9RftgTIbEr85okpbzjfMvpU92FhrvhlwlgIGfhmpw6Sx4BvbjBZTsdNcn_wgXbuFvv42yh35CAA6WdixC3x0NCLYkWe1nLWhPnMrAkwh7KRPhki1FU9T67aijNFJ-VHxu6BTBWtpYIQ0pQiy2xSVY3BstgVYBKG38xLkW7Qk5n_Xe5eP5exqhXueTgl4SbTvOyJqsMVGvRG_4u5KAqAxkHS7CQ"/>
+</div>
+</div>
+</body></html>

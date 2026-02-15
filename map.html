@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Local Buzz Map - NoticeBoard AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "sage": "#7d8f7a",
+                        "sage-light": "#b8c4b5",
+                        "earth-grey": "#e5e3e0",
+                        "stone": "#4a4e4d",
+                        "accent": "#ff5a5f",
+                        "background-light": "#f8f7f5",
+                    },
+                    fontFamily: {
+                        "display": ["Outfit", "sans-serif"]
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">:root {
+    --sage-green: #7d8f7a;
+    --warm-grey: #e5e3e0;
+    --dark-stone: #4a4e4d;
+    --map-pin: #ff5a5f
+    }
+body {
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    background-color: var(--warm-grey)
+    }
+.map-bg {
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuADPwUVX5NtPI-l_94wGrTX8gHTXlmrpPlB1LoQbwwug1cWp-9cjXmNXTI8W-8dS31mh5Oy-ztH2abu91Fd5zw6WyELN_vB8b3anbAF28YUtTuWOT4gKW62-5Fw1Z2L_c03tYgr2_mqs3jZuvGIHlKry-zq4JX7cj0TGoK4xMI99M6jFZ-jCbw9oR3HER5vDDM_AdpNSEkA-vhA3ER0uRtzP2QDTwuu4jWmN4VdaQ_EEudXVtLuYa-pIpeqJjSAg2NUkgZrsB4w5xPz);
+    background-size: cover;
+    background-position: center
+    }
+.hide-scrollbar::-webkit-scrollbar {
+    display: none
+    }
+.hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none
+    }
+.ios-blur {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px)
+    }
+.pin-shadow {
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.2))
+    }</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display text-stone antialiased overflow-hidden h-screen w-screen flex flex-col">
+<div class="fixed inset-0 z-0 bg-earth-grey flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 opacity-40 bg-[radial-gradient(#7d8f7a_1px,transparent_1px)] [background-size:40px_40px]"></div>
+<div class="relative w-full h-full">
+<div class="absolute top-1/4 left-1/3 flex flex-col items-center">
+<div class="bg-accent text-white p-1 rounded-full pin-shadow animate-bounce">
+<span class="material-symbols-outlined text-2xl font-bold">location_on</span>
+</div>
+<div class="mt-1 bg-white/90 ios-blur px-2 py-0.5 rounded text-[10px] font-bold border border-sage/20 uppercase tracking-tighter">Study Group</div>
+</div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
+<div class="bg-stone text-white p-2 rounded-full pin-shadow ring-4 ring-white/50">
+<span class="material-symbols-outlined text-3xl font-bold">home</span>
+</div>
+<div class="mt-2 bg-stone text-white px-3 py-1 rounded-full text-[11px] font-bold shadow-lg">Current Location</div>
+</div>
+<div class="absolute bottom-1/3 right-1/4 flex flex-col items-center">
+<div class="bg-accent text-white p-1 rounded-full pin-shadow">
+<span class="material-symbols-outlined text-2xl font-bold">shopping_bag</span>
+</div>
+<div class="mt-1 bg-white/90 ios-blur px-2 py-0.5 rounded text-[10px] font-bold border border-sage/20 uppercase tracking-tighter">For Sale</div>
+</div>
+<div class="absolute top-1/3 right-1/3 flex flex-col items-center">
+<div class="bg-accent text-white p-1 rounded-full pin-shadow">
+<span class="material-symbols-outlined text-2xl font-bold">event</span>
+</div>
+<div class="mt-1 bg-white/90 ios-blur px-2 py-0.5 rounded text-[10px] font-bold border border-sage/20 uppercase tracking-tighter">Event</div>
+</div>
+</div>
+</div>
+<header class="relative z-10 px-4 pt-12 pb-4">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<div class="w-10 h-10 bg-sage rounded-xl flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-white">explore</span>
+</div>
+<div>
+<h1 class="text-lg font-bold text-stone tracking-tight leading-none">Local Buzz</h1>
+<p class="text-[10px] font-medium text-sage uppercase tracking-widest">Map View</p>
+</div>
+</div>
+<button class="w-10 h-10 rounded-full bg-white/80 ios-blur flex items-center justify-center border border-sage-light/30 shadow-sm">
+<span class="material-symbols-outlined text-stone">tune</span>
+</button>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-sage">search</span>
+<input class="w-full bg-white/90 ios-blur border border-white/40 rounded-2xl py-3.5 pl-12 pr-4 shadow-sm focus:ring-2 focus:ring-sage/20 placeholder:text-sage/60 text-sm font-medium" placeholder="Search proximity..." type="text"/>
+</div>
+</header>
+<div class="relative z-10 overflow-x-auto hide-scrollbar py-2 px-4 flex gap-2">
+<button class="whitespace-nowrap px-5 py-2 rounded-full bg-sage text-white text-sm font-semibold shadow-sm">Nearby All</button>
+<button class="whitespace-nowrap px-5 py-2 rounded-full bg-white/80 ios-blur text-stone text-sm font-medium border border-white/50">Under 500m</button>
+<button class="whitespace-nowrap px-5 py-2 rounded-full bg-white/80 ios-blur text-stone text-sm font-medium border border-white/50">Study Hubs</button>
+<button class="whitespace-nowrap px-5 py-2 rounded-full bg-white/80 ios-blur text-stone text-sm font-medium border border-white/50">Market</button>
+</div>
+<div class="mt-auto relative z-20">
+<div class="flex justify-center mb-2">
+<div class="w-12 h-1.5 bg-stone/20 rounded-full"></div>
+</div>
+<div class="px-4 pb-28">
+<div class="bg-white rounded-3xl p-5 shadow-2xl border border-earth-grey/50 flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 bg-sage/10 text-sage text-[10px] font-bold uppercase tracking-widest rounded-md">Study Group</span>
+<span class="text-stone/40 text-[11px] font-medium">Recently updated</span>
+</div>
+<h3 class="text-xl font-bold text-stone leading-tight">Advanced Physics Prep</h3>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-accent text-lg font-bold">400m</span>
+<span class="text-[10px] text-stone/40 uppercase font-bold">Due North</span>
+</div>
+</div>
+<div class="flex gap-4">
+<p class="text-stone/60 text-sm leading-relaxed flex-1">Finals prep in the main hall. Focused on electromagnetism. Bring your calculators and coffee.</p>
+<div class="w-20 h-20 rounded-2xl overflow-hidden shrink-0 shadow-inner bg-earth-grey">
+<img alt="Study session" class="w-full h-full object-cover grayscale-[0.2]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6xXT806b1Ta0VguLZpVUSBCevBSMQigmIIcg8SoJwqcWUl6KpY0ZD9bpM4sqo5Oz8TM7mTKPTC_M1giWis73MYYTN2YvT6TNCVC7LssAp5EWZJowlSv6pRSByUjw5p-KCP_qpWqzPRFhCqVQbWbCXR8tM5nE_kOoZ4PdhCrp3jCdZC89g1gfJXYCa2-HTSzRYDTLXdl89i2NIeBxvGPzEec5k20ESm4TiBBKo52OMzv4AdgJ6-Kygc9a1oSxAkv_-JxyjkQtWV_mB"/>
+</div>
+</div>
+<div class="flex items-center justify-between border-t border-earth-grey pt-4">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-sage-light flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-sm">person</span>
+</div>
+<span class="text-xs font-bold text-stone">Campus Library • Zone A</span>
+</div>
+<button class="bg-stone text-white px-6 py-2.5 rounded-full text-xs font-bold shadow-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">directions</span>
+                    Get Directions
+                </button>
+</div>
+</div>
+</div>
+</div>
+<button class="fixed bottom-24 right-6 w-14 h-14 bg-accent text-white rounded-2xl shadow-xl shadow-accent/20 flex items-center justify-center z-50">
+<span class="material-symbols-outlined text-3xl">add_location_alt</span>
+</button>
+<nav class="fixed bottom-0 left-0 right-0 bg-white/95 ios-blur border-t border-earth-grey px-8 pt-4 pb-8 z-50">
+<div class="flex justify-between items-center max-w-md mx-auto">
+<button class="flex flex-col items-center gap-1 text-stone/40">
+<span class="material-symbols-outlined"> <a href="index.html">grid_view</a></span>
+<span class="text-[10px] font-bold uppercase tracking-tighter"> Feed</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-sage">
+<span class="material-symbols-outlined font-bold">map</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Explore</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-stone/40">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Chats</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-stone/40">
+<span class="material-symbols-outlined"><a href="profile.html">account_circle</a></span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Profile</span>
+</button>
+</div>
+</nav>
+
+</body></html>
